@@ -1,0 +1,21 @@
+/**:
+  ros__parameters:
+    target_frame: livox_frame
+    transform_tolerance: 0.05
+
+    min_height: -0.12
+    max_height: 0.22
+
+    angle_min: -3.1415926
+    angle_max: 3.1415926
+    # About 1 degree: 360 bins per revolution for denser scan matching.
+    angle_increment: 0.0174533
+
+    scan_time: 0.1
+    range_min: 0.20
+    range_max: 8.0
+
+    use_inf: true
+    inf_epsilon: 1.0
+
+    queue_size: 1

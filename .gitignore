@@ -1,0 +1,59 @@
+# ROS 2 / colcon generated trees
+/build/
+/install/
+/log/
+/logs/
+/.runtime/
+
+# In-source CMake output from vendored dependencies
+**/build/
+**/cmake-build-*/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+**/compile_commands.json
+
+# Compiled objects and libraries
+*.a
+*.la
+*.lo
+*.o
+*.so
+*.so.*
+
+# ROS runtime and diagnostics
+*.bag
+*.bag.active
+*.db3
+*.mcap
+*.log
+rosbag2_*/
+frames_*.gv
+frames_*.pdf
+
+# Point-LIO runtime output
+/src/point_lio/Log/
+/src/point_lio/PCD/
+*.pcd
+
+# slam_toolbox editable pose graphs; deployment maps stay tracked
+/maps/*.posegraph
+/maps/*.data
+
+# Local snapshots and editor state
+/backups/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS metadata
+.DS_Store
+Thumbs.db

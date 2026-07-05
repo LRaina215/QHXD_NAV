@@ -1,0 +1,3 @@
+Source: https://github.com/SMBU-PolarBear-Robotics-Team/pb2025_sentry_nav
+Commit: 12aadbb8950c107153af80586e151172747d612b
+Packages: loam_interface, sensor_scan_generation

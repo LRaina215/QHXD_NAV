@@ -1,0 +1,6 @@
+Repository: https://github.com/SMBU-PolarBear-Robotics-Team/pb_omni_pid_pursuit_controller
+Commit: 0b95c800e61f8abbdddfcf6b07f8838b842724c3
+Package version: 1.0.3
+Archive SHA256: 537255acb926f0fb046dbf054b042368918f8802c7db2acdfdfb11c31b4a6ab5
+omni_pid_pursuit_controller.cpp SHA256: 40fffeb2c3a70a2f92024aad528126e96d414cb48006f85ed75a9dd9796856b0
+pid.cpp SHA256: 4b8861190935034fbf54309b5c5aafc5a656765d19d08e97eb379173982d71cb
