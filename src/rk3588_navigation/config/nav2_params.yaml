@@ -131,7 +131,7 @@ controller_server:
       translation_kp: 1.20
       translation_ki: 0.00
       translation_kd: 0.05
-      enable_rotation: false
+      enable_rotation: true
       rotation_kp: 2.00
       rotation_ki: 0.00
       rotation_kd: 0.10
@@ -312,8 +312,8 @@ velocity_smoother:
     smoothing_frequency: 20.0
     scale_velocities: true
     feedback: OPEN_LOOP
-    max_velocity: [0.80, 0.80, 0.0]
-    min_velocity: [-0.80, -0.80, 0.0]
+    max_velocity: [0.80, 0.80, 0.60]
+    min_velocity: [-0.80, -0.80, -0.60]
     max_accel: [1.20, 1.20, 1.00]
     max_decel: [-1.80, -1.80, -1.50]
     odom_topic: /odometry
