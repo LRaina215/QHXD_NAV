@@ -34,8 +34,12 @@ if [[ "${mode}" == "status" ]]; then
     echo "tmux session '${SESSION}' is not running."
     exit 1
   fi
+  echo "tmux panes:"
   tmux list-panes -t "${SESSION}:frontend" \
     -F '#{pane_index} #{pane_title}: #{pane_current_command} (dead=#{pane_dead})'
+  echo
+  echo "actual ROS 2 nodes:"
+  bash -lc "unset LD_LIBRARY_PATH; source /opt/ros/humble/setup.bash; source /home/robomaster/livox_ws/install/setup.bash; ros2 node list 2>/dev/null | sort"
   exit 0
 fi
 
@@ -70,12 +74,12 @@ common_setup="cd ${WORKSPACE}; unset LD_LIBRARY_PATH; source /opt/ros/humble/set
 qhxd_setup="cd ${QHXD}; unset LD_LIBRARY_PATH; source /opt/ros/humble/setup.bash; source ${QHXD}/install/setup.bash"
 
 commands=(
-  "${qhxd_setup}; if pgrep -f '[s]tandard_robot_pp_ros2_node' >/dev/null; then echo 'C board communication is already running; following its log.'; echo 'Ctrl+C here stops log following only, not C board communication.'; exec tail -n 60 -F ${QHXD}/logs/standard_robot_pp_ros2.log; else echo 'Starting C board communication with Point-LIO parameters.'; exec ros2 launch standard_robot_pp_ros2 standard_robot_pp_ros2.launch.py params_file:=${QHXD}/standard_robot_pp_ros2/config/standard_robot_pp_ros2_pointlio.yaml use_respawn:=false; fi"
-  "${common_setup}; if pgrep -f '[m]sg_MID360_pointlio_launch.py' >/dev/null || pgrep -f '[l]ivox_ros_driver2_node' >/dev/null; then echo 'MID360 driver is already running; duplicate start skipped.'; exec bash; else exec ros2 launch ${WORKSPACE}/launch/msg_MID360_pointlio_launch.py; fi"
-  "${common_setup}; if pgrep -f '[p]ointlio_mapping' >/dev/null; then echo 'Point-LIO is already running; duplicate start skipped.'; exec bash; else exec ros2 run point_lio pointlio_mapping --ros-args --params-file ${WORKSPACE}/config/point_lio_mid360_rk3588.yaml; fi"
-  "${common_setup}; if pgrep -f '[s]tatic_transform_publisher.*child-frame-id livox_frame' >/dev/null; then echo 'base_link -> livox_frame static TF is already running; duplicate start skipped.'; exec bash; else exec ros2 run tf2_ros static_transform_publisher --x 0.0 --y 0.0 --z 0.25 --roll 0.0 --pitch 0.0 --yaw 0.0 --frame-id base_link --child-frame-id livox_frame; fi"
-  "${common_setup}; if pgrep -f '[p]oint_lio_interfaces.launch.py' >/dev/null || pgrep -f '[l]oam_interface_node' >/dev/null; then echo 'Point-LIO navigation interfaces are already running; duplicate start skipped.'; exec bash; else exec ros2 launch ${WORKSPACE}/launch/point_lio_interfaces.launch.py; fi"
-  "${common_setup}; if pgrep -f '[p]ointcloud_to_laserscan_node' >/dev/null; then echo 'pointcloud_to_laserscan is already running; duplicate start skipped.'; exec bash; else exec ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node --ros-args -r cloud_in:=/sensor_scan -r scan:=/scan --params-file ${WORKSPACE}/config/mid360_to_scan.yaml; fi"
+  "${qhxd_setup}; if pgrep -f '^${QHXD}/install/standard_robot_pp_ros2/lib/standard_robot_pp_ros2/standard_robot_pp_ros2_node( |$)' >/dev/null; then echo 'C board communication is already running; following its log.'; echo 'Ctrl+C here stops log following only, not C board communication.'; exec tail -n 60 -F ${QHXD}/logs/standard_robot_pp_ros2.log; else echo 'Starting C board communication with Point-LIO parameters.'; exec ros2 launch standard_robot_pp_ros2 standard_robot_pp_ros2.launch.py params_file:=${QHXD}/standard_robot_pp_ros2/config/standard_robot_pp_ros2_pointlio.yaml use_respawn:=false; fi"
+  "${common_setup}; if pgrep -f '^${WORKSPACE}/install/livox_ros_driver2/lib/livox_ros_driver2/livox_ros_driver2_node( |$)' >/dev/null; then echo 'MID360 driver is already running; duplicate start skipped.'; exec bash; else exec ros2 launch ${WORKSPACE}/launch/msg_MID360_pointlio_launch.py; fi"
+  "${common_setup}; if pgrep -f '^${WORKSPACE}/install/point_lio/lib/point_lio/pointlio_mapping( |$)' >/dev/null; then echo 'Point-LIO is already running; duplicate start skipped.'; exec bash; else exec ros2 run point_lio pointlio_mapping --ros-args --params-file ${WORKSPACE}/config/point_lio_mid360_rk3588.yaml; fi"
+  "${common_setup}; if pgrep -f '^/opt/ros/humble/lib/tf2_ros/static_transform_publisher .*--child-frame-id livox_frame( |$)' >/dev/null; then echo 'base_link -> livox_frame static TF is already running; duplicate start skipped.'; exec bash; else exec ros2 run tf2_ros static_transform_publisher --x 0.0 --y 0.0 --z 0.25 --roll 0.0 --pitch 0.0 --yaw 0.0 --frame-id base_link --child-frame-id livox_frame; fi"
+  "${common_setup}; if pgrep -f '^${WORKSPACE}/install/loam_interface/lib/loam_interface/loam_interface_node( |$)' >/dev/null; then echo 'Point-LIO navigation interfaces are already running; duplicate start skipped.'; exec bash; else exec ros2 launch ${WORKSPACE}/launch/point_lio_interfaces.launch.py; fi"
+  "${common_setup}; if pgrep -f '^/opt/ros/humble/lib/pointcloud_to_laserscan/pointcloud_to_laserscan_node( |$)' >/dev/null; then echo 'pointcloud_to_laserscan is already running; duplicate start skipped.'; exec bash; else exec ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node --ros-args -r cloud_in:=/sensor_scan -r scan:=/scan --params-file ${WORKSPACE}/config/mid360_to_scan.yaml; fi"
 )
 
 titles=(
