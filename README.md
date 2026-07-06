@@ -57,8 +57,7 @@ livox_ws/
     ├── loam_interface/
     ├── sensor_scan_generation/
     ├── pb_omni_pid_pursuit_controller/
-    ├── rk3588_navigation/
-    └── navigation_web_bridge/
+    └── rk3588_navigation/
 ```
 
 第三方源码随仓库一起保存，确保当前 RK3588 实机版本可复现。Point-LIO、北极熊
@@ -875,29 +874,3 @@ RK3588 高并发启动时发生 lifecycle 响应超时。
 4. 静态障碍物前停车、动态障碍加入/移除和狭窄通道测试；
 5. `/cmd_vel` 中断、Nav2 Ctrl-C、通信异常和硬件急停时的停车测试；
 6. 根据实车结果再调整 footprint、inflation、PID/前视距离和速度限制。
-
-## Web 导航可视化桥
-
-`navigation_web_bridge` 是独立的只读 ROS 2 C++ 节点，读取 `/map`、
-`map -> base_link` TF、`/plan`、`/local_plan` 和 `/odometry`，将精简后的
-可视化数据上送给 RK3588 本机 QHXD Backend。它不发布 TF、速度、目标点
-或任何导航控制话题。
-
-编译：
-
-```bash
-cd ~/livox_ws
-unset LD_LIBRARY_PATH
-source /opt/ros/humble/setup.bash
-colcon build --packages-select navigation_web_bridge
-source ~/livox_ws/install/setup.bash
-```
-
-在 QHXD Backend 启动后单独启动：
-
-```bash
-cd ~/QHXD
-./scripts/start_navigation_web_bridge.sh
-```
-
-详细数据契约、参数和验收命令见 `~/QHXD/docs/NAVIGATION_WEB.md`。
