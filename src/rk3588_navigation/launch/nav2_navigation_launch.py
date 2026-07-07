@@ -119,7 +119,7 @@ def generate_launch_description():
                 respawn_delay=2.0,
                 parameters=[configured_params],
                 arguments=['--ros-args', '--log-level', log_level],
-                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+                remappings=remappings + [('cmd_vel', 'cmd_vel_nav_raw')]),
             Node(
                 package='nav2_smoother',
                 executable='smoother_server',
@@ -202,7 +202,7 @@ def generate_launch_description():
                 plugin='nav2_controller::ControllerServer',
                 name='controller_server',
                 parameters=[configured_params],
-                remappings=remappings + [('cmd_vel', 'cmd_vel_nav')]),
+                remappings=remappings + [('cmd_vel', 'cmd_vel_nav_raw')]),
             ComposableNode(
                 package='nav2_smoother',
                 plugin='nav2_smoother::SmootherServer',
@@ -250,6 +250,15 @@ def generate_launch_description():
         ],
     )
 
+    nav_heading_gate = Node(
+        package='rk3588_navigation',
+        executable='nav_heading_gate.py',
+        name='nav_heading_gate',
+        output='screen',
+        parameters=[configured_params],
+        arguments=['--ros-args', '--log-level', log_level],
+        remappings=remappings)
+
     # Create the launch description and populate
     ld = LaunchDescription()
 
@@ -266,6 +275,7 @@ def generate_launch_description():
     ld.add_action(declare_use_respawn_cmd)
     ld.add_action(declare_log_level_cmd)
     # Add the actions to launch all of the navigation nodes
+    ld.add_action(nav_heading_gate)
     ld.add_action(load_nodes)
     ld.add_action(load_composable_nodes)
 

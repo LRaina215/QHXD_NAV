@@ -124,14 +124,14 @@ controller_server:
       plugin: nav2_controller::SimpleGoalChecker
       stateful: true
       xy_goal_tolerance: 0.15
-      # The tuned sentry stack ignores final yaw and navigates holonomically.
+      # Final yaw is ignored; path-facing is handled by nav_heading_gate.
       yaw_goal_tolerance: 6.28
     FollowPath:
       plugin: pb_omni_pid_pursuit_controller::OmniPidPursuitController
       translation_kp: 1.20
       translation_ki: 0.00
       translation_kd: 0.05
-      enable_rotation: true
+      enable_rotation: false
       rotation_kp: 2.00
       rotation_ki: 0.00
       rotation_kd: 0.10
@@ -318,5 +318,25 @@ velocity_smoother:
     max_decel: [-1.80, -1.80, -1.50]
     odom_topic: /odometry
     odom_duration: 0.1
-    deadband_velocity: [0.0, 0.0, 0.0]
+    deadband_velocity: [0.0, 0.0, 0.03]
     velocity_timeout: 0.5
+
+nav_heading_gate:
+  ros__parameters:
+    use_sim_time: false
+    input_cmd_vel_topic: /cmd_vel_nav_raw
+    output_cmd_vel_topic: /cmd_vel_nav
+    path_topic: /local_plan
+    base_frame: base_link
+    lookahead_distance: 0.55
+    path_timeout: 0.50
+    align_enter_angle: 0.35
+    align_exit_angle: 0.12
+    track_deadband: 0.05
+    angular_kp: 1.20
+    track_angular_kp: 0.65
+    min_angular_z: 0.08
+    max_angular_z: 0.45
+    angular_sign: -1.0
+    min_command_speed: 0.02
+    debug_log_period: 1.0
